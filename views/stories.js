@@ -54,10 +54,11 @@ window.MPq.push((MP) => {
   const phone = matchMedia("(max-width: 600px)");
   const calm = () => phone.matches && !reduced();
   if (MP.setPanelHold) MP.setPanelHold(() => phone.matches && !!MP.hash.s);
-  let moving = null;
+  let moving = null, told = false;
   const mark = () => {
     document.body.classList.toggle("stories-on", !!moving || !!(cur && (cur.end || !paused)));
     document.body.classList.toggle("stories-moving", !!moving);
+    if (told && MP.storyPage) MP.storyPage(cur && !cur.end ? cur.slug : null, !!moving);
   };
   const release = () => setTimeout(() => { if (!moving && MP.panelHeld && !MP.hash.s) MP.closePanel({ replace: true }); }, 0);
   for (const t of ["range", "view", "panel", "home"]) MP.on(t, release);
@@ -480,5 +481,7 @@ window.MPq.push((MP) => {
     ready = true;
     sync();
     if (list.length) { fromHash(); if (cur) window.scrollTo(0, restTop()); }
+    told = true;
+    mark();
   });
 });

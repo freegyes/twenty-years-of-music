@@ -1357,6 +1357,23 @@
     rangeNums();
     emit("view", id);
   }
+  const PV_BASE = "https://20years.adamfreisinger.me/";
+  let pvStory = null, pvHeld = !!h0.get("s"), pvLast = null, pvT = 0;
+  const PV_TAB = { arrivals: "lifelines" };
+  const pvUrl = () => PV_BASE + window.location.search + (pvStory ? "#story/" + encodeURIComponent(pvStory) : current !== "most" ? "#" + (PV_TAB[current] || current) : "");
+  const pageview = () => {
+    if (pvT) return;
+    pvT = setTimeout(() => {
+      pvT = 0;
+      if (pvHeld) return;
+      const u = pvUrl();
+      if (u === pvLast) return;
+      pvLast = window.MPpv = u;
+      if (window.plausible) window.plausible("pageview", { url: u });
+    }, 0);
+  };
+  const storyPage = (slug, moving) => { pvStory = slug || null; pvHeld = !!moving; pageview(); };
+  on("view", pageview);
   function applyHash() {
     const p = new URLSearchParams(location.hash.slice(1));
     for (const k of Object.keys(hashExtra)) hashExtra[k] = p.get(k);
@@ -1395,7 +1412,7 @@
     photoHTML, creditHTML, tagsHTML, tagColour, bucketOf, bucketVar, artistCover, coverOf, albumYear, coverImg, watchCovers, warm, warmed,
     loadDetail, loadDetailOf, get detail() { return detail; }, get detailAll() { return detailAll; }, get covers() { return covers; }, get coversReady() { return loadCovers(); }, loadCovers, coverBox, loadNext, getJSON, failed, still, applyHash,
     play: (pv) => (playing === pv ? toggle() : play(pv)), get playing() { return playing; }, playBtn, get ribMode() { return ribMode; },
-    on, emit, hash: hashExtra, setHash, params: h0, addView, showView, get view() { return current; }, views,
+    on, emit, hash: hashExtra, setHash, params: h0, addView, showView, get view() { return current; }, views, storyPage,
     get range2() { return range2; }, setRange2(r, opts) { range2 = r; Object.assign(r2, opts || {}); drawRange2(); },
     setRangeCount: (id, f) => { rangeCounts[id] = f; if ((document.body.dataset.view || "most") === id) rangeNums(); },
   };
