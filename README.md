@@ -18,4 +18,4 @@ The code (the HTML, the scripts and the stylesheet) is under the PolyForm Noncom
 
 ## Contact
 
-To say hello, ask about an image or report a bug: hello@adamfreisinger.me
+Hugs and bugs are equally welcome: hello@adamfreisinger.me
